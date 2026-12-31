@@ -79,6 +79,22 @@ def glyph(canvas, box, g):
     return ('<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="170%">'
             '<feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.22"/></filter></defs>'
             f'<g filter="url(#sh)"><g transform="translate({o},{o}) scale({box/24})" fill="#fff">{g}</g></g>')
+# Mode gelap: latar hitam, simbol berwarna. Warna pengganti untuk ikon yang aslinya gelap/netral.
+DARK_INK = {"clock": "#e2e8f0", "camera": "#d4d4d8", "compass": "#cbd5e1", "clips": "#e7e5e4", "video": "#e7e5e4",
+            "posts": "#e4e4e7", "settings": "#cbd5e1", "blocks": "#d6d3d1", "gcal": "#818cf8", "mail": "#f87171", "photos": "#c084fc"}
+DARK_BG = ("#24242b", "#08080b")
+def dark_glyph(k, a, g):
+    ink = DARK_INK.get(k, a)
+    def sub(m):
+        attr, c = m[1], m[2]
+        if c == "fde047": return m[0]                          # matahari tetap kuning
+        if c == "ef4444": return m[0]                          # aksen merah tetap
+        return f'{attr}="{ink if c == "fff" else DARK_BG[1]}"'  # putih jadi tinta, detail jadi gelap
+    return re.sub(r'(fill|stroke)="#([0-9a-f]{3,6})"', sub, g), ink
+def dark_body(canvas, k, a, g):
+    g, ink = dark_glyph(k, a, g)
+    return glyph(canvas, 168, g).replace('fill="#fff">', f'fill="{ink}">')
+
 def png(path, size, body):
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">{body}</svg>'
     subprocess.run(["rsvg-convert", "-o", path], input=svg.encode(), check=True)
@@ -86,10 +102,14 @@ def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True); open(path, "w").write(text)
 
 M = "app/src/main"; BM = "app/src/bitmap/res/drawable-nodpi"; AD = "app/src/adaptive/res"
-for d in (BM, AD + "/drawable-anydpi-v26", AD + "/drawable-nodpi"):
+BMN, ADN = "app/src/bitmap/res/drawable-night-nodpi", AD + "/drawable-night-nodpi"
+for d in (BM, BMN, ADN, AD + "/drawable-anydpi-v26", AD + "/drawable-nodpi"):
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
 rim = f'<rect x="2" y="2" width="{SIZE-4}" height="{SIZE-4}" rx="{R-2}" fill="none" stroke="url(#rim)" stroke-width="4"/>'
 for k, (label, a, b, g, _) in ICONS.items():
+    png(f"{BMN}/ic_{k}.png", SIZE, plate(*DARK_BG, 0, SIZE, R).replace('url(#hi)"', 'url(#hi)" opacity="0.3"') + rim.replace('stroke="url(#rim)"', 'stroke="url(#rim)" opacity="0.45"') + dark_body(SIZE, k, a, g))
+    png(f"{ADN}/bg_{k}.png", 432, defs(*DARK_BG) + '<rect width="432" height="432" fill="url(#g)"/>' + plate(*DARK_BG, 72, 288, 0).replace('url(#hi)"', 'url(#hi)" opacity="0.3"'))
+    png(f"{ADN}/fg_{k}.png", 432, dark_body(432, k, a, g))
     ink = LIGHT.get(k)
     if ink:
         # simbol gelap pada latar terang; detail di dalam simbol pejal menjadi putih

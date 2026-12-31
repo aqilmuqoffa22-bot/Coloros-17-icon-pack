@@ -1,6 +1,8 @@
 # ColorOS 17 Icon Pack (tidak resmi)
 
-Paket ikon squircle untuk ColorOS 13 (Android 13). Bukan produk OPPO.
+Paket ikon squircle untuk ColorOS 13 (Android 13). Bukan produk OPPO atau Samsung.
+
+Gaya mengacu pada bocoran One UI 9.5 (kesan kaca, ikon gelap). Desain dibuat sendiri. Versi gelap mengikuti mode gelap sistem jika launcher memuat ulang ikon; ini belum diuji di ColorOS.
 
 **Status: belum diuji di perangkat ColorOS.** APK berhasil di-build tidak berarti paket ikonnya diterima ColorOS.
 
