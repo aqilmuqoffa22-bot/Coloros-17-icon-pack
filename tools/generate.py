@@ -59,11 +59,26 @@ ICONS = {
  "idea": ("ChatGPT","#6ee7b7","#134e4a", S%"M12 2a7 7 0 0 1 4 12.700V17H8v-2.300A7 7 0 0 1 12 2z"+rect(8.500,18.500,7,2,1)+rect(9.500,21,5,1.800,.9), ["com.openai.chatgpt"]),
 }
 
-SIZE, R = 288, 69  # kanvas penuh, radius 24%
-def grad(a, b): return f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>'
+SIZE, R = 288, 84  # kanvas penuh, radius 29%
+# Ikon berlatar terang: warna simbol
+LIGHT = {"clock": "#334155", "camera": "#3f3f46", "calculator": "#ea580c", "gcal": "#4338ca",
+         "blocks": "#44403c", "mail": "#dc2626", "photos": "#9333ea"}
+def grad(a, b): return f'<linearGradient id="g" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>'
+def defs(a, b):
+    return ('<defs>' + grad(a, b) +
+      '<radialGradient id="hi" cx="0.3" cy="0" r="0.9"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+      '<linearGradient id="lo" x1="0" y1="0" x2="0" y2="1"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.16"/></linearGradient>'
+      '<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.05"/><stop offset="1" stop-color="#fff" stop-opacity="0.25"/></linearGradient>'
+      '</defs>')
+def plate(a, b, x, w, r):
+    """Latar mengilap pada persegi (x, x, w, w) dengan radius r."""
+    box = f'x="{x}" y="{x}" width="{w}" height="{w}" rx="{r}"'
+    return defs(a, b) + "".join(f'<rect {box} fill="url(#{i})"/>' for i in ("g", "hi", "lo"))
 def glyph(canvas, box, g):
     o = (canvas - box) / 2
-    return f'<g transform="translate({o},{o}) scale({box/24})" fill="#fff">{g}</g>'
+    return ('<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="170%">'
+            '<feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.22"/></filter></defs>'
+            f'<g filter="url(#sh)"><g transform="translate({o},{o}) scale({box/24})" fill="#fff">{g}</g></g>')
 def png(path, size, body):
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">{body}</svg>'
     subprocess.run(["rsvg-convert", "-o", path], input=svg.encode(), check=True)
@@ -73,19 +88,29 @@ def write(path, text):
 M = "app/src/main"; BM = "app/src/bitmap/res/drawable-nodpi"; AD = "app/src/adaptive/res"
 for d in (BM, AD + "/drawable-anydpi-v26", AD + "/drawable-nodpi"):
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
-squircle = f'<rect width="{SIZE}" height="{SIZE}" rx="{R}" fill="url(#g)"/>'
+rim = f'<rect x="2" y="2" width="{SIZE-4}" height="{SIZE-4}" rx="{R-2}" fill="none" stroke="url(#rim)" stroke-width="4"/>'
 for k, (label, a, b, g, _) in ICONS.items():
-    png(f"{BM}/ic_{k}.png", SIZE, grad(a, b) + squircle + glyph(SIZE, 168, g))
+    ink = LIGHT.get(k)
+    if ink:
+        # simbol gelap pada latar terang; detail di dalam simbol pejal menjadi putih
+        a, b = "#ffffff", "#d5dbe6"
+        g = re.sub(r'(fill|stroke)="#(?:fff|27272a|c2410c|7e22ce)"', lambda m: f'{m[1]}="{ink if m[0].endswith(chr(35)+"fff"+chr(34)) else "#fff"}"', g)
+        g = f'<g fill="{ink}">{g}</g>'
+    body = glyph(SIZE, 168, g)
+    if ink: body = body.replace('fill="#fff">', f'fill="{ink}">')
+    png(f"{BM}/ic_{k}.png", SIZE, plate(a, b, 0, SIZE, R) + rim + body)
     # Adaptive: lapisan 108dp = 432px, area terlihat 72dp = 288px, simbol sama besar dengan varian bitmap
-    png(f"{AD}/drawable-nodpi/bg_{k}.png", 432, grad(a, b) + '<rect width="432" height="432" fill="url(#g)"/>')
-    png(f"{AD}/drawable-nodpi/fg_{k}.png", 432, glyph(432, 168, g))
+    png(f"{AD}/drawable-nodpi/bg_{k}.png", 432, defs(a, b) + '<rect width="432" height="432" fill="url(#g)"/>' + plate(a, b, 72, 288, 0))
+    fg = glyph(432, 168, g)
+    if ink: fg = fg.replace('fill="#fff">', f'fill="{ink}">')
+    png(f"{AD}/drawable-nodpi/fg_{k}.png", 432, fg)
     write(f"{AD}/drawable-anydpi-v26/ic_{k}.xml",
       '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
       f'    <background android:drawable="@drawable/bg_{k}"/>\n    <foreground android:drawable="@drawable/fg_{k}"/>\n</adaptive-icon>\n')
 
 # Fallback untuk aplikasi tanpa ikon khusus
 os.makedirs(M + "/res/drawable-nodpi", exist_ok=True)
-png(M + "/res/drawable-nodpi/iconback.png", SIZE, grad("#f8fafc", "#cbd5e1") + squircle)
+png(M + "/res/drawable-nodpi/iconback.png", SIZE, plate("#f8fafc", "#cbd5e1", 0, SIZE, R) + rim)
 png(M + "/res/drawable-nodpi/iconmask.png", SIZE, f'<path fill="#000" fill-rule="evenodd" d="M0 0H{SIZE}V{SIZE}H0z M{R} 0H{SIZE-R}A{R} {R} 0 0 1 {SIZE} {R}V{SIZE-R}A{R} {R} 0 0 1 {SIZE-R} {SIZE}H{R}A{R} {R} 0 0 1 0 {SIZE-R}V{R}A{R} {R} 0 0 1 {R} 0z"/>')
 png(M + "/res/drawable-nodpi/iconupon.png", SIZE, "")
 
@@ -117,7 +142,7 @@ write(M + "/assets/supported.json", json.dumps([{"icon": "ic_" + k, "label": v[0
 
 # Ikon aplikasi pendamping
 logo = rect(3,3,8,8,2.500)+rect(13,3,8,8,2.500)+rect(3,13,8,8,2.500)+rect(13,13,8,8,2.500)
-png(M + "/res/drawable-nodpi/logo.png", SIZE, grad("#34d399", "#1d4ed8") + squircle + glyph(SIZE, 168, logo))
+png(M + "/res/drawable-nodpi/logo.png", SIZE, plate("#34d399", "#1d4ed8", 0, SIZE, R) + rim + glyph(SIZE, 168, logo))
 png(M + "/res/drawable-nodpi/logo_fg.png", 432, glyph(432, 168, logo))
 missing = [v[0] for k, v in ICONS.items() if k not in mapped]
 print(f"{len(ICONS)} ikon, {len(items)} komponen, tanpa komponen: {missing}")
