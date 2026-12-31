@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="icon_pack">
+        <item>ic_phone</item>
+        <item>ic_contacts</item>
+        <item>ic_messages</item>
+        <item>ic_settings</item>
+        <item>ic_camera</item>
+        <item>ic_gallery</item>
+        <item>ic_clock</item>
+        <item>ic_calendar</item>
+        <item>ic_calculator</item>
+        <item>ic_files</item>
+        <item>ic_recorder</item>
+        <item>ic_compass</item>
+        <item>ic_weather</item>
+        <item>ic_browser</item>
+        <item>ic_downloads</item>
+        <item>ic_search</item>
+        <item>ic_mail</item>
+        <item>ic_web</item>
+        <item>ic_maps</item>
+        <item>ic_drive</item>
+        <item>ic_photos</item>
+        <item>ic_store</item>
+        <item>ic_video</item>
+        <item>ic_music</item>
+        <item>ic_meet</item>
+        <item>ic_gcal</item>
+        <item>ic_keep</item>
+        <item>ic_translate</item>
+        <item>ic_chat</item>
+        <item>ic_portrait</item>
+        <item>ic_people</item>
+        <item>ic_clips</item>
+        <item>ic_flash</item>
+        <item>ic_board</item>
+        <item>ic_chats</item>
+        <item>ic_headset</item>
+        <item>ic_posts</item>
+        <item>ic_document</item>
+        <item>ic_sheet</item>
+        <item>ic_slides</item>
+        <item>ic_cloud</item>
+        <item>ic_blocks</item>
+        <item>ic_brush</item>
+        <item>ic_idea</item>
+    </string-array>
+</resources>

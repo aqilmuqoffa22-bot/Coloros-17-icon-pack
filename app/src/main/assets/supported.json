@@ -1,0 +1,325 @@
+[
+ {
+  "icon": "ic_phone",
+  "label": "Telepon",
+  "packages": [
+   "com.android.contacts",
+   "com.android.dialer",
+   "com.google.android.dialer"
+  ]
+ },
+ {
+  "icon": "ic_contacts",
+  "label": "Kontak",
+  "packages": [
+   "com.android.contacts"
+  ]
+ },
+ {
+  "icon": "ic_messages",
+  "label": "Pesan",
+  "packages": [
+   "com.android.mms",
+   "com.google.android.apps.messaging"
+  ]
+ },
+ {
+  "icon": "ic_settings",
+  "label": "Pengaturan",
+  "packages": [
+   "com.android.settings"
+  ]
+ },
+ {
+  "icon": "ic_camera",
+  "label": "Kamera",
+  "packages": [
+   "com.oplus.camera",
+   "com.oppo.camera"
+  ]
+ },
+ {
+  "icon": "ic_gallery",
+  "label": "Galeri",
+  "packages": [
+   "com.coloros.gallery3d"
+  ]
+ },
+ {
+  "icon": "ic_clock",
+  "label": "Jam",
+  "packages": [
+   "com.android.deskclock",
+   "com.coloros.alarmclock",
+   "com.google.android.deskclock"
+  ]
+ },
+ {
+  "icon": "ic_calendar",
+  "label": "Kalender",
+  "packages": [
+   "com.android.calendar",
+   "com.coloros.calendar"
+  ]
+ },
+ {
+  "icon": "ic_calculator",
+  "label": "Kalkulator",
+  "packages": [
+   "com.coloros.calculator",
+   "com.google.android.calculator"
+  ]
+ },
+ {
+  "icon": "ic_files",
+  "label": "File",
+  "packages": [
+   "com.coloros.filemanager",
+   "com.google.android.apps.nbu.files"
+  ]
+ },
+ {
+  "icon": "ic_recorder",
+  "label": "Perekam",
+  "packages": [
+   "com.coloros.soundrecorder"
+  ]
+ },
+ {
+  "icon": "ic_compass",
+  "label": "Kompas",
+  "packages": [
+   "com.coloros.compass2"
+  ]
+ },
+ {
+  "icon": "ic_weather",
+  "label": "Cuaca",
+  "packages": [
+   "com.coloros.weather",
+   "com.coloros.weather2"
+  ]
+ },
+ {
+  "icon": "ic_browser",
+  "label": "Browser",
+  "packages": [
+   "com.android.browser",
+   "com.heytap.browser"
+  ]
+ },
+ {
+  "icon": "ic_downloads",
+  "label": "Unduhan",
+  "packages": [
+   "com.android.documentsui",
+   "com.android.providers.downloads.ui",
+   "com.google.android.documentsui"
+  ]
+ },
+ {
+  "icon": "ic_search",
+  "label": "Google",
+  "packages": [
+   "com.google.android.googlequicksearchbox"
+  ]
+ },
+ {
+  "icon": "ic_mail",
+  "label": "Gmail",
+  "packages": [
+   "com.google.android.gm"
+  ]
+ },
+ {
+  "icon": "ic_web",
+  "label": "Chrome",
+  "packages": [
+   "com.android.chrome"
+  ]
+ },
+ {
+  "icon": "ic_maps",
+  "label": "Maps",
+  "packages": [
+   "com.google.android.apps.maps"
+  ]
+ },
+ {
+  "icon": "ic_drive",
+  "label": "Drive",
+  "packages": [
+   "com.google.android.apps.docs"
+  ]
+ },
+ {
+  "icon": "ic_photos",
+  "label": "Foto",
+  "packages": [
+   "com.google.android.apps.photos"
+  ]
+ },
+ {
+  "icon": "ic_store",
+  "label": "Play Store",
+  "packages": [
+   "com.android.vending"
+  ]
+ },
+ {
+  "icon": "ic_video",
+  "label": "YouTube",
+  "packages": [
+   "com.google.android.youtube"
+  ]
+ },
+ {
+  "icon": "ic_music",
+  "label": "YT Music",
+  "packages": [
+   "com.google.android.apps.youtube.music"
+  ]
+ },
+ {
+  "icon": "ic_meet",
+  "label": "Meet",
+  "packages": [
+   "com.google.android.apps.meetings",
+   "com.google.android.apps.tachyon"
+  ]
+ },
+ {
+  "icon": "ic_gcal",
+  "label": "Google Kalender",
+  "packages": [
+   "com.google.android.calendar"
+  ]
+ },
+ {
+  "icon": "ic_keep",
+  "label": "Keep",
+  "packages": [
+   "com.google.android.keep"
+  ]
+ },
+ {
+  "icon": "ic_translate",
+  "label": "Terjemahan",
+  "packages": [
+   "com.google.android.apps.translate"
+  ]
+ },
+ {
+  "icon": "ic_chat",
+  "label": "WhatsApp",
+  "packages": [
+   "com.whatsapp"
+  ]
+ },
+ {
+  "icon": "ic_portrait",
+  "label": "Instagram",
+  "packages": [
+   "com.instagram.android"
+  ]
+ },
+ {
+  "icon": "ic_people",
+  "label": "Facebook",
+  "packages": [
+   "com.facebook.katana"
+  ]
+ },
+ {
+  "icon": "ic_clips",
+  "label": "TikTok",
+  "packages": [
+   "com.ss.android.ugc.trill",
+   "com.zhiliaoapp.musically"
+  ]
+ },
+ {
+  "icon": "ic_flash",
+  "label": "Snapchat",
+  "packages": [
+   "com.snapchat.android"
+  ]
+ },
+ {
+  "icon": "ic_board",
+  "label": "Pinterest",
+  "packages": [
+   "com.pinterest"
+  ]
+ },
+ {
+  "icon": "ic_chats",
+  "label": "Telegram",
+  "packages": [
+   "org.telegram.messenger"
+  ]
+ },
+ {
+  "icon": "ic_headset",
+  "label": "Discord",
+  "packages": [
+   "com.discord"
+  ]
+ },
+ {
+  "icon": "ic_posts",
+  "label": "X",
+  "packages": [
+   "com.twitter.android"
+  ]
+ },
+ {
+  "icon": "ic_document",
+  "label": "Word",
+  "packages": [
+   "com.microsoft.office.word"
+  ]
+ },
+ {
+  "icon": "ic_sheet",
+  "label": "Excel",
+  "packages": [
+   "com.microsoft.office.excel"
+  ]
+ },
+ {
+  "icon": "ic_slides",
+  "label": "PowerPoint",
+  "packages": [
+   "com.microsoft.office.powerpoint"
+  ]
+ },
+ {
+  "icon": "ic_cloud",
+  "label": "OneDrive",
+  "packages": [
+   "com.microsoft.skydrive"
+  ]
+ },
+ {
+  "icon": "ic_blocks",
+  "label": "Notion",
+  "packages": [
+   "notion.id"
+  ]
+ },
+ {
+  "icon": "ic_brush",
+  "label": "Canva",
+  "packages": [
+   "com.canva.editor"
+  ]
+ },
+ {
+  "icon": "ic_idea",
+  "label": "ChatGPT",
+  "packages": [
+   "com.openai.chatgpt"
+  ]
+ }
+]
